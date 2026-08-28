@@ -1,0 +1,265 @@
+import * as React from "react";
+import { Button, FileUpload, FileUploadField, useFileUpload } from "@px-ui/core";
+
+// ============================================================================
+// Basic Dropzone
+// ============================================================================
+
+function BasicDropzoneDemo() {
+  const upload = useFileUpload({
+    onFilesChange: (files) => console.log(files),
+  });
+
+  return (
+    <FileUpload.Root upload={upload}>
+      <FileUpload.Dropzone />
+    </FileUpload.Root>
+  );
+}
+
+// ============================================================================
+// Avatar Upload (using FileUploadField with render prop)
+// ============================================================================
+
+function AvatarUploadDemo() {
+  return (
+    <div className="flex flex-col items-center gap-4">
+      <FileUploadField
+        accept="image/*"
+        maxSize={2 * 1024 * 1024}
+        showFileList={false}
+        render={(props, state) => (
+          <div
+            {...props}
+            className={`bg-ppx-neutral-2 flex size-32 cursor-pointer items-center justify-center rounded-full transition-colors ${
+              state.isDragging ? "border-ppx-primary-5 border-2 border-dashed" : ""
+            }`}
+          >
+            {state.files.length > 0 ? (
+              <img
+                src={state.files[0].preview}
+                alt="Avatar"
+                className="size-full rounded-full object-cover"
+              />
+            ) : (
+              <div className="text-ppx-neutral-10 flex flex-col items-center justify-center">
+                <UserIcon className="size-10" />
+                <span className="mt-1 text-xs">Upload</span>
+              </div>
+            )}
+          </div>
+        )}
+      />
+      <p className="text-ppx-neutral-10 text-xs">
+        Click or drag to upload avatar
+      </p>
+    </div>
+  );
+}
+
+// ============================================================================
+// Form Reset Demo
+// ============================================================================
+
+function FormResetDemo() {
+  const [formState, setFormState] = React.useState({
+    name: "",
+    submitted: false,
+  });
+
+  const upload = useFileUpload({
+    multiple: true,
+    upload: {
+      autoUpload: true,
+      getPresignedUrl: async ({ filename }) => {
+        await new Promise((r) => setTimeout(r, 200));
+        return {
+          result: {
+            url: `https://example.com/upload/${filename}`,
+            fullPath: `https://cdn.example.com/${filename}`,
+          },
+        };
+      },
+      uploadFile: async (_url, _file, presignedData, onProgress) => {
+        for (let i = 0; i <= 100; i += 10) {
+          await new Promise((r) => setTimeout(r, 50));
+          onProgress?.(i);
+        }
+        return { result: { url: presignedData.fullPath } };
+      },
+    },
+    onFilesChange: (files) => console.log("Files changed:", files),
+  });
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    console.log("Submitted:", {
+      name: formState.name,
+      files: upload.files,
+    });
+    setFormState({ name: "", submitted: true });
+  };
+
+  const handleReset = () => {
+    setFormState({ name: "", submitted: false });
+    upload.reset(); // This clears files and increments instanceKey
+  };
+
+  return (
+    <div className="w-full max-w-md">
+      <form onSubmit={handleSubmit} className="space-y-4">
+        <div>
+          <label className="text-ppx-neutral-14 mb-1 block text-sm font-medium">
+            Name
+          </label>
+          <input
+            type="text"
+            value={formState.name}
+            onChange={(e) =>
+              setFormState((s) => ({ ...s, name: e.target.value }))
+            }
+            className="rounded-ppx-s border-ppx-neutral-4 w-full border px-3 py-2"
+            placeholder="Enter your name"
+          />
+        </div>
+
+        <div>
+          <label className="text-ppx-neutral-14 mb-1 block text-sm font-medium">
+            Attachments
+          </label>
+          <FileUpload.Root key={upload.instanceKey} upload={upload} multiple>
+            <FileUpload.Dropzone size="sm" />
+            {upload.files.length > 0 && (
+              <FileUpload.List className="mt-2">
+                {(files) =>
+                  files.map((file) => (
+                    <FileUpload.ListItem key={file.id} file={file} />
+                  ))
+                }
+              </FileUpload.List>
+            )}
+          </FileUpload.Root>
+        </div>
+
+        <div className="flex gap-2">
+          <Button type="submit" disabled={upload.isUploading}>
+            Submit
+          </Button>
+          <Button type="button" variant="outline" onClick={handleReset}>
+            Reset Form
+          </Button>
+        </div>
+
+        {formState.submitted && (
+          <p className="text-ppx-green-5 text-sm">
+            Form submitted! Click "Reset Form" to clear everything.
+          </p>
+        )}
+      </form>
+    </div>
+  );
+}
+
+// ============================================================================
+// Helper Components
+// ============================================================================
+
+function UserIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.5}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+    >
+      <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+      <circle cx="12" cy="7" r="4" />
+    </svg>
+  );
+}
+
+// ============================================================================
+// FileUploadField Demos
+// ============================================================================
+
+// Dummy upload functions (simulated)
+const getPresignedUrl = async ({
+  filename,
+}: {
+  filename: string;
+  contentType: string;
+  size: number;
+}) => {
+  // Simulate network delay
+  await new Promise((r) => setTimeout(r, 200));
+  return {
+    result: {
+      url: `https://example.com/upload/${filename}`,
+      fullPath: `https://cdn.example.com/${filename}`,
+    },
+  };
+};
+
+const uploadFile = async (
+  _url: string,
+  _file: File,
+  presignedData: { url: string; fullPath: string },
+  onProgress?: (progress: number) => void,
+) => {
+  // Simulate upload with progress
+  for (let i = 0; i <= 100; i += 10) {
+    await new Promise((r) => setTimeout(r, 100));
+    onProgress?.(i);
+  }
+  return { result: { url: presignedData.fullPath } };
+};
+
+function SimpleUploadDemo() {
+  return (
+    <div className="w-full max-w-md">
+      <FileUploadField
+        accept="image/*,.pdf,.doc,.docx"
+        maxSize={10 * 1024 * 1024}
+        onFilesChange={(files: FileUploadItem[]) =>
+          console.log("Files changed:", files)
+        }
+      />
+    </div>
+  );
+}
+
+function SimpleUploadWithS3Demo() {
+  return (
+    <div className="w-full max-w-md">
+      <FileUploadField
+        accept="image/*,.pdf"
+        multiple
+        maxFiles={5}
+        maxSize={5 * 1024 * 1024}
+        upload={{
+          getPresignedUrl: getPresignedUrl,
+          uploadFile: uploadFile,
+          onUploadComplete: (file: FileUploadItem) => {
+            console.log("Uploaded:", file);
+          },
+          onAllUploadsComplete: (files: FileUploadItem[]) => {
+            console.log("All uploads complete:", files);
+          },
+        }}
+        onFilesChange={(files: FileUploadItem[]) =>
+          console.log("Files:", files)
+        }
+      />
+    </div>
+  );
+}
+
+export const Dropzone = BasicDropzoneDemo;
+export const SimpleUpload = SimpleUploadDemo;
+export const WithS3Upload = SimpleUploadWithS3Demo;
+export const AvatarUpload = AvatarUploadDemo;
+export const InForm = FormResetDemo;
