@@ -1,0 +1,26 @@
+/* design-sync: compiled component stylesheet input.
+   core/ and ai/ index.css each declare their own @source globs (resolved
+   relative to themselves), so importing them covers those packages.
+   forms has no index.css, hence the explicit @source below. */
+@import "tailwindcss";
+@import "../packages/core/src/index.css";
+@import "../packages/ai/src/index.css";
+@source "../packages/forms/src/**/*.{js,jsx,ts,tsx}";
+
+/* Safelist the full ppx- token surface.
+   Tailwind only emits utilities it sees used, so without this the bundle ships
+   only the classes px-ui's own components happen to use. Designs built on this
+   DS load the static CSS closure and never re-run Tailwind, so any documented
+   class that isn't emitted here silently does nothing. */
+@source inline("{bg,text,border,outline,ring,fill,stroke,decoration,accent,caret,shadow}-ppx-neutral-{1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18}");
+@source inline("{bg,text,border,outline,ring,fill,stroke,decoration,accent,caret,shadow}-ppx-{primary,primary-b,green,red,yellow}-{1,2,3,4,5,6,7}");
+@source inline("{bg,text,border,outline,ring,fill,stroke}-ppx-{background,foreground,border,muted-foreground,muted-background,primary-focus}");
+@source inline("{hover,focus,focus-visible,active,disabled,aria-invalid,data-selected}:{bg,text,border,outline,ring}-ppx-neutral-{1,3,5,7,9,11,12,13}");
+@source inline("{hover,focus,focus-visible,active,disabled,aria-invalid}:{bg,text,border,outline,ring}-ppx-{primary,green,red}-{1,2,4,5,6,7}");
+@source inline("text-ppx-{h1,h2,h3,h4,base,sm,xs,xxs}");
+@source inline("font-{sans,sans-light,sans-sb,sans-b,mono}");
+@source inline("rounded-ppx-{xs,s,m,l,xl}");
+@source inline("rounded-{input,input-s}");
+@source inline("{rounded-t,rounded-b,rounded-l,rounded-r}-ppx-{xs,s,m,l,xl}");
+@source inline("{h-input,h-input-s,min-w-input,p-input}");
+@source inline("{ppx-sm,ppx-md,ppx-lg,ppx-xl,ppx-2xl}:{flex,grid,hidden,block}");

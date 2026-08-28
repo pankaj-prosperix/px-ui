@@ -1,0 +1,111 @@
+{
+  "projectId": "1dbee50f-d207-4937-9cac-2b8ee96ca80b",
+  "shape": "package",
+  "pkg": "@px-ui/core",
+  "globalName": "PxUi",
+  "buildCmd": "pnpm -F \"@px-ui/core...\" -F \"@px-ui/forms...\" -F \"@px-ui/ai...\" build && ./.ds-sync/node_modules/.bin/tailwindcss -i .design-sync/tailwind.css -o packages/core/dist/px-ui-compiled.css",
+  "entry": "./dist/index.js",
+  "extraEntries": [
+    "../forms/dist/index.js",
+    "../ai/dist/index.js",
+    "../../.design-sync/preview-query.ts"
+  ],
+  "cssEntry": "./dist/px-ui-compiled.css",
+  "docsDir": "../../apps/docs/content/docs/components",
+  "extraFonts": [
+    "./dist/assets/fonts.css"
+  ],
+  "provider": {
+    "component": "QueryClientProvider",
+    "props": {
+      "client": {
+        "$ref": "previewQueryClient"
+      }
+    },
+    "inner": {
+      "component": "PXUIProvider"
+    }
+  },
+  "componentSrcMap": {
+    "ArchiveIcon": null,
+    "AudioIcon": null,
+    "AvatarImpl": null,
+    "BlockCheckboxGroup": "./src/components/block-checkbox-group.tsx",
+    "BlockRadioGroup": "./src/components/block-radio-group.tsx",
+    "Breadcrumbs": "./src/components/breadcrumbs.tsx",
+    "ChevronDownIcon": null,
+    "CodeFileIcon": null,
+    "Collapsible": "./src/components/collapsible.tsx",
+    "Combobox": "./src/components/combobox.tsx",
+    "CurrencySelectField": "../forms/src/components/currency-select-field.tsx",
+    "Dialog": "./src/components/dialog.tsx",
+    "ExcelIcon": null,
+    "Field": "../forms/src/components/field.tsx",
+    "FileIcon": null,
+    "FileUploadField": "../forms/src/components/file-upload-field.tsx",
+    "FormCheckbox": "../forms/src/components/form.tsx",
+    "FormInput": "../forms/src/components/form.tsx",
+    "FormTextarea": "../forms/src/components/form.tsx",
+    "GenericFileIcon": null,
+    "ImageFileIcon": null,
+    "InfoIcon": null,
+    "InputGroup": "./src/components/input-group.tsx",
+    "Menu": "./src/components/menu.tsx",
+    "OTPInput": null,
+    "PdfIcon": null,
+    "PhoneInput": "../forms/src/components/phone-input.tsx",
+    "Popover": "./src/components/popover.tsx",
+    "Progress": "./src/components/progress.tsx",
+    "RadioGroup": "./src/components/radio-group.tsx",
+    "SegmentedControl": "./src/components/segmented-control.tsx",
+    "Select": "./src/components/select.tsx",
+    "SelectField": "../forms/src/components/select-field.tsx",
+    "SendIcon": null,
+    "StopIcon": null,
+    "Tabs": "./src/components/tabs.tsx",
+    "TextFileIcon": null,
+    "Toast": null,
+    "Tooltip": "./src/components/tooltip.tsx",
+    "UploadIcon": null,
+    "VideoIcon": null,
+    "WordIcon": null,
+    "XBaseListing": "../ai/src/components/x-base-listing.tsx",
+    "XChatHistory": "../ai/src/components/x-chat-history.tsx",
+    "XHeader": "../ai/src/components/x-header.tsx",
+    "XMainIntake": "../ai/src/components/x-main-intake.tsx",
+    "XMessageActions": "../ai/src/components/x-message-actions.tsx",
+    "XMessageContainer": "../ai/src/components/x-message-container.tsx",
+    "XSidebar": "../ai/src/components/x-sidebar.tsx",
+    "XWelcome": "../ai/src/components/x-welcome.tsx",
+    "Xandi": "../ai/src/components/xandi.tsx",
+    "XandiProvider": "../ai/src/context/xandi-context.tsx"
+  },
+  "overrides": {
+    "BlockCheckboxGroup": {
+      "cardMode": "column"
+    },
+    "BlockRadioGroup": {
+      "cardMode": "column"
+    },
+    "Collapsible": {
+      "cardMode": "column"
+    },
+    "Dialog": {
+      "cardMode": "single",
+      "viewport": "640x420"
+    },
+    "Input": {
+      "cardMode": "column"
+    },
+    "OtpInput": {
+      "cardMode": "column"
+    },
+    "SegmentedControl": {
+      "cardMode": "column"
+    },
+    "Tooltip": {
+      "cardMode": "column"
+    }
+  },
+  "readmeHeader": ".design-sync/conventions.md"
+}
